@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>profile</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+    </head>
+    <body class="profile">
+        <h1>{{ username }}'s movie list</h1>
+        <ul>
+            {% for movie in movies %}
+            <li>
+                <button onclick="deleteMovie('{{ movie[0] }}')">
+                    {{ movie[0] }}
+                </button>
+            </li>
+            {% else %}
+            <li>Your list is empty.</li>
+            {% endfor %}
+        </ul>
+        <footer>
+            <p>Click on a movie button to delete a movie from your list.</p>
+        </footer>
+    </body>
+    <script>
+        async function deleteMovie(name) {
+            const formData = new FormData();
+            formData.append("movie_name", name);
+
+            const response = await fetch("{{ url_for('delete_movie') }}", {
+                method: "POST",
+                body: formData,
+            });
+
+            if (response.ok) {
+                location.reload();
+            }
+        }
+    </script>
+</html>

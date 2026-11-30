@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>movie</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body>
+        <h1 id="h1" class="bg"></h1>
+        <button onclick="addToList()">Add to list</button>
+        <main id="movie" class="movie">
+            <img id="poster" />
+            <pre id="info" class="bg"></pre>
+        </main>
+    </body>
+    <script>
+        const imgLink = "https://image.tmdb.org/t/p/original";
+        const params = new URLSearchParams(window.location.search);
+        const movie = JSON.parse(params.get("movie"));
+
+        const poster = document.getElementById("poster");
+        poster.src = imgLink + movie.poster_path;
+        poster.alt = movie.title;
+
+        document.body.style.backgroundImage = `url("${imgLink}${movie.backdrop_path}")`;
+        document.body.style.backgroundSize = "cover";
+
+        function formatKey(key) {
+            return key
+                .replace(/_/g, " ")
+                .replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/\b\w/g, (char) => char.toUpperCase());
+        }
+
+        const info = document.getElementById("info");
+        info.innerHTML = Object.entries(movie)
+            .filter(([key, value]) => value !== "" && value != null)
+            .map(
+                ([key, value]) =>
+                    `<strong>${formatKey(key)}</strong>: ${value}`,
+            )
+            .join("<br>");
+
+        document.getElementById("h1").textContent = movie.title;
+
+        async function addToList() {
+            const response = await fetch("{{ url_for('add_movie') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ movie: movie.title }),
+            });
+
+            const result = await response.json();
+
+            alert(result.message);
+        }
+    </script>
+    {% with messages = get_flashed_messages() %} {% for message in messages %}
+    <script>
+        alert("{{ message }}");
+    </script>
+    {% endfor %} {% endwith %}
+</html>
