@@ -47,7 +47,8 @@ def tmdb_request(endpoint, params):
     response = requests.get(
         f"https://api.themoviedb.org/3/{endpoint}",
         headers={"Authorization": f"Bearer {token}"},
-        params=params
+        params=params,
+        timeout=10
     )
 
     return jsonify(response.json()), response.status_code
@@ -187,6 +188,6 @@ with sqlite3.connect(db) as conn:
     """)
 
 if __name__ == "__main__":
-    app.run(debug = True)
+    app.run(debug = False)
 
 # http://127.0.0.1:5000/login
