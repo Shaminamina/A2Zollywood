@@ -23,7 +23,7 @@ def unauthorized():
     flash("User not logged in!", "error")
     return redirect(url_for("index"))
 
-def login_req(f):
+def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if session.get("user_id") is None:
@@ -125,7 +125,7 @@ def movie():
     return render_template("movie.html")
 
 @app.route("/profile")
-@login_req
+@login_required
 def profile():
     with sqlite3.connect(db) as conn:
         user = conn.execute(
@@ -145,7 +145,7 @@ def profile():
     )
 
 @app.route("/add_movie", methods=["POST"])
-@login_req
+@login_required
 def add_movie():
     movie = request.json["movie"]
 
