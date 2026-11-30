@@ -42,17 +42,17 @@ input {
     background-color: color-mix(in srgb, var(--bg) var(--opacity), transparent);
 }
 
-nav {
+header nav {
     margin-left: auto;
 }
 
-nav a {
+header nav a {
     display: inline-block;
     text-decoration: none;
     padding: 0 10px;
 }
 
-nav a:hover {
+header nav a:hover {
     transform: scale(1.2);
 }
 
