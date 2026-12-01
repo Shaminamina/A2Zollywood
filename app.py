@@ -83,7 +83,6 @@ def index():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    session.clear()
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
